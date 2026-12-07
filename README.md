@@ -1,30 +1,44 @@
-Quote Space — Генератор цитат с интеграцией API
-Адаптивный генератор цитат, созданный на основе предоставленного макета в Figma. В интерфейсе используется градиент в мягких шалфейно-зеленых, бирюзовых и теплых кремовых тонах, центрированная карточка цитаты в стиле «стекломорфизм» и компактная мобильная версия.
-Возможности
-Интеграция с живым API: загружает цитаты и авторов из DummyJSON Quotes API (`https://dummyjson.com/quotes?limit=0`).
-Случайная цитата: кнопка с игральным кубиком загружает другую случайную цитату.
-Цитаты того же автора: нажмите на область с именем автора, чтобы загрузить другую его цитату, не меняя самого автора.
-Копирование в один клик: нажмите на карточку цитаты (или на сохраненную цитату), чтобы скопировать текст цитаты и автора.
-Категории цитат: каждой цитате присваивается тематический тег, например «Мотивация» (Motivation), «Счастье» (Happiness), «Мудрость» (Wisdom), «Любовь» (Love) или «Жизнь» (Life), который определяется по её тексту.
-Коллекция сохраненного: используйте значок закладки или меню-гамбургер, чтобы сохранять, просматривать, копировать и удалять цитаты.
-Постоянное хранилище: сохраненные цитаты остаются в браузере благодаря использованию `localStorage`.
-Адаптивный дизайн: версии для компьютеров и мобильных устройств.
-Автономный режим (офлайн): если API недоступен, приложение использует небольшой встроенный набор цитат.
-Файлы проекта
-`index.html` — структура страницы и элементы управления.
-`style.css` — градиентный фон, стеклянная карточка, выдвижная панель и адаптивные стили.
-`script.js` — запросы к API, выбор цитат, копирование, сохраненные цитаты и локальное хранилище.
-Установка и запуск
-Скачайте и распакуйте ZIP-архив.
-Откройте папку проекта в Visual Studio Code.
-Запустите `index.html` с помощью расширения Live Server или откройте файл в современном браузере.
-Не отключайте интернет, чтобы работала загрузка цитат из API и шрифты Google Fonts.
-Clipboard API лучше всего работает на `localhost` (Live Server) или по протоколу HTTPS. Если не удается подключиться к API, сайт автоматически переключается на встроенные офлайн-цитаты.
-API
-В проекте используется публичный эндпоинт DummyJSON Quotes:
+# Quote Space — Quote Generator with API Integration
+
+A responsive quote generator based on the provided Figma reference. The interface uses a soft sage-green, teal, and warm-ivory gradient, a centered glass-style quote card, and a compact mobile layout.
+
+## Features
+
+- **Live API integration:** loads quotes and authors from the DummyJSON Quotes API (`https://dummyjson.com/quotes?limit=0`).
+- **Random quote:** the dice button loads another random quote.
+- **Same-author quotes:** click the author area to load another quote by that author while keeping the author unchanged.
+- **One-click copy:** click the quote card (or a saved quote) to copy the quote and author.
+- **Quote categories:** every quote receives a topic label such as Motivation, Happiness, Wisdom, Love, or Life, inferred from its text.
+- **Saved collection:** use the bookmark icon or the hamburger menu to save, view, copy, and remove quotes.
+- **Persistent storage:** saved quotes stay in the browser using `localStorage`.
+- **Responsive design:** desktop and mobile layouts.
+- **Offline fallback:** if the API is unavailable, the app uses a small built-in set of quotes.
+
+## Project files
+
+- `index.html` — page structure and controls.
+- `style.css` — gradient background, glass card, drawer, and responsive styling.
+- `script.js` — API requests, quote selection, copy, saved quotes, and local storage.
+
+## Installation and launch
+
+1. Download and extract the ZIP archive.
+2. Open the project folder in Visual Studio Code.
+3. Run `index.html` with the **Live Server** extension, or open it in a modern browser.
+4. Keep an internet connection enabled for live API quotes and Google Fonts.
+
+The Clipboard API works best on `localhost` (Live Server) or HTTPS. If the API cannot be reached, the site automatically switches to the included offline quotes.
+
+## API
+
+The project uses the public DummyJSON Quotes endpoint:
+
 `GET https://dummyjson.com/quotes?limit=0`
-Ответ содержит объекты цитат с полями `id`, `quote` и `author`. Приложение загружает коллекцию один раз и выбирает случайные записи уже в браузере. Выбор по автору фильтрует загруженную коллекцию по текущему автору.
-Настройка
-Изменить градиент и цвета можно в файле `style.css` (в стилях для `body`, `--violet` и карточки).
-Изменить эндпоинт API или резервные цитаты можно в начале файла `script.js`.
-Сохраненные цитаты хранятся в локальном хранилище браузера под ключом `quoteSpaceSaved`.
+
+The response contains quote objects with `id`, `quote`, and `author`. The app loads the collection once and chooses random entries in the browser. Author selection filters the loaded API collection by the current author.
+
+## Customization
+
+- Change the gradient and colors in `style.css` (`body`, `--violet`, and card styles).
+- Change the API endpoint or fallback quotes at the top of `script.js`.
+- Saved quotes are stored in browser local storage under `quoteSpaceSaved`.

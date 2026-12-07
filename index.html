@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beautiful quote generator with author-based quotes and saved favorites.">
+  <link rel="icon" type="image/webp" href="university-logo.webp">
+  <title>Quote Space — Quote Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <button class="icon-button menu-button" id="menuToggle" aria-label="Открыть сохранённые цитаты" title="Сохранённые цитаты">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="#" aria-label="Quote Space — главная">
+      <span class="brand-mark">q.</span>
+      <span>quote<span class="brand-light">space</span></span>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span><span>DAILY INSPIRATION</span></div>
+  </header>
+
+  <main class="main-content">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MOMENT FOR YOURSELF</div>
+      <h1>Words that<br><em>stay with you.</em></h1>
+      <p class="intro-text">A thought, a feeling, a new perspective.<br>Find the words you needed today.</p>
+    </section>
+
+    <section class="quote-area" aria-live="polite">
+      <div class="quote-card" id="quoteCard" title="Нажми, чтобы скопировать цитату">
+        <div class="card-topline"><span class="tiny-star">✳</span><span>YOUR QUOTE OF THE MOMENT</span><span class="copy-hint" id="copyHint">CLICK TO COPY</span></div>
+        <div class="quote-mark">“</div>
+        <div class="category-row"><span class="category-label">ТЕМА ЦИТАТЫ</span><span class="category-chip" id="quoteCategory">Мотивация</span></div>
+        <p class="quote-text" id="quoteText">The best way out is always through.</p>
+        <div class="card-divider"></div>
+        <div class="quote-footer">
+          <button class="author-button" id="authorButton" title="Ещё одна цитата этого автора">
+            <span class="author-avatar" id="authorAvatar">F</span>
+            <span class="author-info"><span class="author-label">WORDS BY</span><span class="author-name" id="authorName">Robert Frost</span></span>
+            <span class="author-refresh" aria-hidden="true">↻</span>
+          </button>
+          <div class="card-actions">
+            <button class="icon-button save-button" id="saveButton" aria-label="Сохранить цитату" title="Сохранить цитату"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21V4.75Z"/></svg></button>
+            <button class="dice-button" id="randomButton" aria-label="Новая случайная цитата" title="Новая цитата"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8" cy="8" r="1.25"/><circle cx="16" cy="8" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="8" cy="16" r="1.25"/><circle cx="16" cy="16" r="1.25"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="below-card">
+        <span class="tip"><span class="tip-icon">↗</span> Нажми на цитату, чтобы скопировать</span>
+        <span class="api-status" id="apiStatus"><span class="status-dot"></span> CONNECTING TO QUOTE API</span>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span>MADE FOR CURIOUS MINDS</span>
+      <span class="footer-center">✳ &nbsp; TAKE WHAT YOU NEED</span>
+    </footer>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Сохранённые цитаты" aria-hidden="true">
+    <div class="drawer-header">
+      <div><span class="drawer-kicker">YOUR PERSONAL COLLECTION</span><h2>Saved <em>quotes.</em></h2></div>
+      <button class="icon-button close-button" id="closeDrawer" aria-label="Закрыть меню">×</button>
+    </div>
+    <p class="drawer-description">Места для мыслей, к которым хочется вернуться.</p>
+    <div class="saved-list" id="savedList"></div>
+    <div class="drawer-bottom"><span id="savedCount">0 SAVED QUOTES</span><button id="clearSaved" class="clear-button">CLEAR ALL</button></div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
